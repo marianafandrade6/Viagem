@@ -1,0 +1,509 @@
+/* ==========================================================================
+   Variáveis de design (Paleta Rosa + Tipografia + Espaçamentos)
+   ========================================================================== */
+:root {
+  --color-bg: #fff9fb;
+  --color-surface: #ffffff;
+  --color-surface-soft: #fdeef4;
+  --color-border: #f4d8e5;
+
+  --color-pink-light: #f9b8d4;
+  --color-pink-accent: #e62e7b;
+  --color-pink-hover: #c51d64;
+  --color-pink-deep: #8f1448;
+
+  --color-text: #2a1c23;
+  --color-text-muted: #6b535e;
+
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 8px 24px rgba(143, 20, 72, 0.06);
+  --shadow-md: 0 16px 36px rgba(143, 20, 72, 0.12);
+
+  --transition-base: 0.25s ease;
+}
+
+/* ==========================================================================
+   Reset e estilos base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Cabeçalho e Navegação (Flexbox)
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: rgba(255, 249, 251, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.1rem;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.logo span {
+  color: var(--color-pink-accent);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-list a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition: color var(--transition-base);
+}
+
+.nav-list a:hover,
+.nav-list a:focus-visible {
+  color: var(--color-pink-accent);
+}
+
+/* ==========================================================================
+   Botões reutilizáveis com transição
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.8rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base),
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.btn-primary {
+  background-color: var(--color-pink-accent);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(230, 46, 123, 0.28);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--color-pink-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(197, 29, 100, 0.34);
+}
+
+.btn-secondary {
+  padding: 0.65rem 1.25rem;
+  background-color: var(--color-surface-soft);
+  color: var(--color-pink-deep);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background-color: var(--color-pink-accent);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Seção Hero
+   ========================================================================== */
+.hero {
+  padding-block: 5.5rem 5rem;
+  background: radial-gradient(circle at top right,
+      #ffdceb 0%,
+      var(--color-surface-soft) 42%,
+      var(--color-bg) 82%);
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 720px;
+}
+
+.hero-tag {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-pink-deep);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.25rem;
+}
+
+.hero-subtitle {
+  font-size: 1.08rem;
+  color: var(--color-text-muted);
+  max-width: 600px;
+  margin-inline: auto;
+  margin-bottom: 2.2rem;
+}
+
+/* ==========================================================================
+   Vitrine de Pacotes (CSS Grid)
+   ========================================================================== */
+.packages-section {
+  padding-block: 5rem;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 560px;
+  margin-inline: auto;
+  margin-bottom: 3rem;
+}
+
+.section-header h2 {
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  margin-bottom: 0.65rem;
+}
+
+.section-header p {
+  color: var(--color-text-muted);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.package-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.package-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Gradientes de apoio caso a imagem externa demore a carregar */
+.card-media {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
+.card-media--mars {
+  background: linear-gradient(135deg, #f7a1c4, #d94668);
+}
+
+.card-media--egypt {
+  background: linear-gradient(135deg, #fbd1df, #e88ca9);
+}
+
+.card-media--saturn {
+  background: linear-gradient(135deg, #f5c2df, #b4478c);
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.package-card:hover .card-media img {
+  transform: scale(1.04);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.65rem;
+}
+
+.card-badge {
+  align-self: flex-start;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-soft);
+  color: var(--color-pink-deep);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.card-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-pink-deep);
+  margin-bottom: 0.65rem;
+}
+
+.card-description {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-surface-soft);
+}
+
+.card-price {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   Formulário de Cadastro
+   ========================================================================== */
+.signup-section {
+  padding-block: 5rem;
+  background-color: var(--color-surface-soft);
+}
+
+.signup-wrapper {
+  max-width: 640px;
+  margin-inline: auto;
+  padding: 2.75rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.signup-wrapper .section-header {
+  margin-bottom: 2rem;
+}
+
+.signup-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.form-group input::placeholder {
+  color: #a68c98;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--color-pink-accent);
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 4px rgba(230, 46, 123, 0.12);
+}
+
+.btn-submit {
+  grid-column: span 2;
+  margin-top: 0.5rem;
+}
+
+/* ==========================================================================
+   Rodapé
+   ========================================================================== */
+.site-footer {
+  background-color: #25131c;
+  color: #f9e4ee;
+  padding-top: 3.5rem;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.footer-logo span {
+  color: var(--color-pink-light);
+}
+
+.footer-tagline {
+  color: #d6b6c6;
+  max-width: 320px;
+  font-size: 0.95rem;
+}
+
+.footer-contact {
+  font-style: normal;
+  font-size: 0.95rem;
+  color: #e9cedb;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.footer-contact a:hover {
+  color: var(--color-pink-light);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(249, 184, 212, 0.16);
+  padding-block: 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #c5a3b3;
+}
+
+/* ==========================================================================
+   Responsividade (Tablets e Celulares)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .header-content {
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .nav-list {
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    padding-block: 4rem 3.5rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .signup-wrapper {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .signup-form {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-submit {
+    grid-column: span 1;
+  }
+
+  .footer-content {
+    flex-direction: column;
+  }
+}
